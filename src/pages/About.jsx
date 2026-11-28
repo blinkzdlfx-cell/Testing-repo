@@ -1,0 +1,12 @@
+import { motion } from "motion/react";
+import { ArrowUpRight, BrainCircuit, Code2, Compass, Layers3 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { Card, CardContent } from "../components/ui/card";
+const strengths = [
+  {icon: BrainCircuit, title:"AI-first building", text:"Using AI tools deliberately to accelerate research, development and iteration — while staying responsible for the quality of the result."},
+  {icon: Code2, title:"Web development", text:"Building responsive, accessible interfaces and practical application experiences with modern web technologies."},
+  {icon: Compass, title:"Product thinking", text:"Starting with the problem, understanding the user and shaping a solution before rushing into implementation."},
+  {icon: Layers3, title:"Systems mindset", text:"Thinking beyond individual screens to architecture, maintainability, performance and the full product experience."}
+];
+export default function About() { return <main className="page-wrap section-wrap"><motion.div className="page-intro" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}}><span className="eyebrow">A LITTLE ABOUT ME</span><h1>Building with <span className="accent">purpose.</span></h1><p>I'm Bright, an AI-first product builder and web developer who enjoys turning complex ideas into clear, useful digital experiences.</p></motion.div><section className="about-layout"><div className="about-note"><span className="eyebrow">MY APPROACH</span><h2>Technology is a tool. <span className="accent">Impact is the point.</span></h2><p>I enjoy the full journey of making a product: understanding the problem, shaping the experience, planning the architecture, building, testing and improving.</p><p>I work with AI as a development partner, not a substitute for thinking. My focus is to keep learning, strengthen my engineering foundation and deliver work that genuinely helps people.</p><Link to="/contact"><Button>Work with me <ArrowUpRight size={16}/></Button></Link></div><div className="strength-grid">{strengths.map((s,i)=><motion.div key={s.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}}><Card className="strength-card"><CardContent><s.icon className="strength-icon"/><h3>{s.title}</h3><p>{s.text}</p></CardContent></Card></motion.div>)}</div></section><div className="values-row"><span>CURIOUS BY NATURE</span><span>BUILT THROUGH PRACTICE</span><span>ALWAYS IMPROVING</span></div></main>; }
